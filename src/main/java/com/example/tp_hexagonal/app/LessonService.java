@@ -1,5 +1,6 @@
 package com.example.tp_hexagonal.app;
 
+import com.example.tp_hexagonal.exception.NotFoundException;
 import com.example.tp_hexagonal.domain.Lesson;
 import com.example.tp_hexagonal.infra.LessonRepository;
 import com.example.tp_hexagonal.infra.ThemeRepository;
@@ -18,7 +19,7 @@ public class LessonService {
 
     public Lesson createLesson(Long themeId, String title) {
         var theme = themeRepository.findById(themeId)
-                .orElseThrow(() -> new IllegalArgumentException("Theme not found"));
+                .orElseThrow(() -> new NotFoundException("Theme not found"));
         Lesson lesson = new Lesson(title);
         lesson.setTheme(theme);
         return lessonRepository.save(lesson);
